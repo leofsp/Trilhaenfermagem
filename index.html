@@ -131,6 +131,15 @@ nav a{font-size:15px;padding:0 12px}
 .steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .types{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 @media(max-width:600px){.tb{font-size:14px}.tb th,.tb td{padding:8px 6px}}
+
+/* simulador */
+.sim{margin-top:8px}.simbox{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.simbox label.f{margin-top:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.simbox label.f b{font-family:var(--hf);font-size:22px;color:var(--brand)}
+#simX{width:100%;margin:12px 0 2px;accent-color:var(--brand);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.pres button{min-height:38px;padding:0 12px;font-size:14px}.pres button.on{background:var(--brand);border-color:var(--brand);color:var(--on)}
+#simOut .stat strong{font-size:clamp(20px,4vw,24px);white-space:normal}
+label.f input[type=date]{font:inherit;font-weight:400;font-size:16px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:260px}
 /* menu: abas no topo (computador) e barra inferior (celular) */
 @media(max-width:700px){
  header{padding-bottom:14px}
@@ -347,7 +356,29 @@ function vHoje(P){const N=P.metas.length,cur=atual(P);if(VM==null||VM>=N)VM=cur;
  <div class="row nav"><button data-m="-1"${k?'':' disabled'}>${k?'← Meta '+k:'← Anterior'}</button>${k!==cur?`<button data-m="0" class="mid pri">Voltar para a meta atual (${cur+1})</button>`:''}<button data-m="1"${k<N-1?'':' disabled'}>Meta ${k+2} →</button></div>
  <div class="grid"><div class="stat"><span>${ic('target')}Metas concluídas</span><strong>${feitas} de ${N}</strong><span>1ª rodada vai até a meta ${P.fim1}</span></div>
  <div class="stat"><span>${ic('clip')}Edital estudado (1ª rodada)</span><strong>${Math.round(ok/f1.length*100)}%</strong><span>${ok} de ${f1.length} aulas</span></div>
- <div class="stat"><span>${ic('pulse')}Acerto nas questões</span><strong>${qs[1]?Math.round(qs[0]/qs[1]*100)+'%':'—'}</strong><span>${qs[1]} questões registradas</span></div></div>`}
+ <div class="stat"><span>${ic('pulse')}Acerto nas questões</span><strong>${qs[1]?Math.round(qs[0]/qs[1]*100)+'%':'—'}</strong><span>${qs[1]} questões registradas</span></div></div>
+ <section class="sim"><h2>${ic('timer')}Simulador de prazo</h2><p class="date">Escolha quantas metas por semana dá para fazer e veja quando o edital termina. Conta a partir de hoje e só as metas que faltam.</p>
+ <div class="simbox"><label class="f" for="simX">Metas por semana: <b id="simXv">${(S.sim||{}).x||6}</b> <span class="date" id="simH"></span></label>
+ <input type="range" id="simX" min="1" max="14" step="1" value="${(S.sim||{}).x||6}" aria-label="Metas por semana">
+ <div class="ticks"><span>1</span><span>7</span><span>14</span></div>
+ <div class="row pres">${[3,5,6,7,10].map(n=>`<button type="button" data-sx="${n}">${n}/semana</button>`).join('')}</div></div>
+ <div class="grid" id="simOut"></div>
+ <label class="f" style="margin-top:24px">Data da prova (opcional)<input type="date" id="simP" value="${(S.sim||{}).p||''}"></label>
+ <p class="note" id="simNeed" hidden></p></section>`}
+const fmtD=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+function simCalc(){const o=$('#simOut');if(!o)return;const P=plan(),x=+$('#simX').value,fin=L=>L.every(id=>S.done[id]);
+ const r1=P.metas.slice(0,P.fim1).filter(L=>!fin(L)).length,rA=P.metas.filter(L=>!fin(L)).length,hoje=new Date();hoje.setHours(0,0,0,0);
+ const fim=r=>{const d=new Date(hoje);d.setDate(d.getDate()+Math.ceil(r/x*7));return d},sem=r=>Math.ceil(r/x);
+ $('#simXv').textContent=x;$('#simH').textContent=`≈ ${String(+(x*S.h).toFixed(1)).replace('.',',')}h de estudo por semana`;
+ document.querySelectorAll('[data-sx]').forEach(b=>b.classList.toggle('on',+b.dataset.sx===x));
+ o.innerHTML=`<div class="stat"><span>${ic('clip')}Edital todo (1ª rodada)</span><strong>${r1?fmtD(fim(r1)):'Concluída!'}</strong><span>${r1?`faltam ${r1} metas · ${sem(r1)} semana${sem(r1)>1?'s':''}`:'todas as metas da 1ª rodada feitas'}</span></div>
+ <div class="stat"><span>${ic('steth')}Trilha completa (2ª rodada + simulados)</span><strong>${rA?fmtD(fim(rA)):'Concluída!'}</strong><span>${rA?`faltam ${rA} metas · ${sem(rA)} semana${sem(rA)>1?'s':''}`:'parabéns!'}</span></div>`;
+ const pv=$('#simP').value,nd=$('#simNeed');if(!pv){nd.hidden=true;return}
+ const dp=new Date(pv+'T00:00:00'),dias=Math.round((dp-hoje)/864e5);nd.hidden=false;
+ if(dias<=0){nd.textContent='A data da prova precisa ser depois de hoje.';return}
+ const w=dias/7,n1=Math.ceil(r1/w),nA=Math.ceil(rA/w),ok=x>=nA?'Com o ritmo escolhido, dá tempo de fazer a trilha inteira antes da prova.':x>=n1?'Com o ritmo escolhido, dá tempo de estudar todo o edital, mas não de terminar a 2ª rodada.':'Com o ritmo escolhido, não dá tempo de terminar nem a 1ª rodada. Aumente as metas por semana ou o tamanho da meta (Ajustes).';
+ nd.innerHTML=`Faltam <b>${dias} dias</b> para a prova. Para terminar a 1ª rodada a tempo: <b>${n1} metas/semana</b>. Para terminar a trilha completa: <b>${nA} metas/semana</b>${nA>12?' (puxado: considere aumentar o tamanho da meta em Ajustes)':''}. ${ok}`}
+const _simSave=()=>{S.sim={x:+$('#simX').value,p:$('#simP').value};save()};
 const OPEN=new Set();let OPI=false;
 function vCrono(P){const cur=atual(P);if(!OPI){OPEN.add(cur);OPI=true}
  const card=(L,i)=>{const d=L.filter(id=>S.done[id]).length,st=d===L.length?' ✓':'';
@@ -408,16 +439,17 @@ function vAj(){return `<h1>Ajustes</h1>
 const V={hoje:vHoje,cronograma:vCrono,edital:vEdital,desempenho:vDes,guia:vGuia,ajustes:vAj};
 function render(){const tab=V[location.hash.slice(1)]?location.hash.slice(1):'hoje';
  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+tab));
- $('#app').innerHTML=V[tab](plan())}
+ $('#app').innerHTML=V[tab](plan());simCalc()}
 const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
 document.addEventListener('change',e=>{const x=e.target;
  if(x.dataset.id){if(x.checked)S.done[x.dataset.id]=td();else{delete S.done[x.dataset.id];delete S.q[x.dataset.id]}save();render()}
  else if(x.id==='hr'){S.h=+x.value;VM=null;OPEN.clear();OPI=false;save();render()}});
-document.addEventListener('input',e=>{const x=e.target,id=x.dataset.a||x.dataset.t;if(!id)return;(S.q[id]||={a:'',t:''})[x.dataset.a?'a':'t']=x.value.replace(/\D/g,'');save()});
+document.addEventListener('input',e=>{if(e.target.id==='simX'||e.target.id==='simP'){simCalc();_simSave();return}const x=e.target,id=x.dataset.a||x.dataset.t;if(!id)return;(S.q[id]||={a:'',t:''})[x.dataset.a?'a':'t']=x.value.replace(/\D/g,'');save()});
 let zr=0;
 const setTema=()=>{const d=document.documentElement.classList.contains('dark'),b=$('#tema');b.innerHTML=ic(d?'sun':'moon')+`<span>${d?'Modo claro':'Modo escuro'}</span>`};
 document.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x)return;
- if(x.id==='tema'){const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('trilha-tema',d?'dark':'light')}catch(_){}setTema()}
+ if(x.dataset.sx){$('#simX').value=x.dataset.sx;simCalc();_simSave()}
+ else if(x.id==='tema'){const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('trilha-tema',d?'dark':'light')}catch(_){}setTema()}
  else if(x.dataset.m!=null){VM=x.dataset.m==='0'?null:VM+ +x.dataset.m;render();scrollTo(0,0)}
  else if(x.id==='cp'){try{await navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));msg('Código copiado. Guarde numa nota.')}catch(_){$('#imp').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));msg('Não deu para copiar automaticamente: o código está na caixa acima, copie à mão.')}}
  else if(x.id==='rs'){try{const v=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!v.done)throw 0;S=Object.assign({h:3,done:{},q:{}},v);VM=null;save();render();msg('Progresso restaurado.')}catch(_){msg('Código inválido.')}}
