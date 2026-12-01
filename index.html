@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilha EBSERH Enfermagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, clínico, encorajador — uma iniciante deve saber o que fazer hoje em 3 segundos
+   IDEA: folha de aprazamento de enfermagem — cada meta tem horário/tempo e é checada como uma prescrição
+   PICTURE: a lista de metas de hoje, grande, no topo
+   COLOUR and TYPE: branco hospitalar, azul EBSERH dominante, tintas por tipo de meta; Lexend + Atkinson Hyperlegible
+   LAYOUT: uma coluna (celular primeiro), abas em linha rolável, cartões de dia no cronograma */
+:root{color-scheme:light;--bg:#fff;--ink:#102a33;--mut:#587078;--line:#d8e6e9;--soft:#f1f8f8;--mint:#e2f4f2;--paper:#fff;--brand:#0b7285;--brand2:#095968;--on:#fff;--cross:#e5485d;--T:#1c64b8;--Q:#0f8a6c;--R:#b86b00;--X:#6c47e0;--S:#d23a6a;--hdr:#0b7285;--sp:16px;--r:14px;--hf:Lexend,system-ui,sans-serif;--bf:"Atkinson Hyperlegible",system-ui,sans-serif}
+html.dark{color-scheme:dark;--bg:#0b181d;--ink:#e2eff1;--mut:#91a9af;--line:#203840;--soft:#11242a;--mint:#123038;--paper:#16303a;--brand:#4cc3cf;--brand2:#2f9aa6;--on:#06242a;--cross:#ff6f82;--T:#78acf6;--Q:#45d0a8;--R:#f1b552;--X:#a892ff;--S:#ff7aa5;--hdr:#093842}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--bf);overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,42px);margin-bottom:8px}h2{font-size:21px;margin:36px 0 12px}h3{font-size:17px}
+p{margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{position:relative;color:#fff;padding-top:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='60'%3E%3Cpath d='M0 40h70l8-14 10 30 12-44 10 36 8-8h142' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 6px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath d='M23 17h6v6h6v6h-6v6h-6v-6h-6v-6h6z' fill='%23fff' fill-opacity='.06'/%3E%3C/svg%3E"),var(--hdr)}
+.brand{display:flex;gap:12px;align-items:center}.logo{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--cross);display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}.logo .ic{width:24px;height:24px}
+.tm{min-height:40px;padding:0 14px;gap:8px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;font-size:14px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+header .top{display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{flex:1}
+header b{display:block;font-family:var(--hf);font-size:18px;line-height:1.2}header small{display:block;opacity:.88;font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none;padding:0 13px;min-height:46px;border-radius:var(--r) var(--r) 0 0;font-weight:700;opacity:.85}
+nav a[aria-current]{background:var(--bg);color:var(--ink);opacity:1}
+main.wrap{padding-top:28px;padding-bottom:72px}
+.date{color:var(--mut);font-size:15px;margin-bottom:6px}
+h1+.date,h1+.note{margin-top:4px}
+.meter{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:20px 0 8px}
+.meter i{display:block;height:100%;background:var(--Q);border-radius:99px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.mline{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;flex-wrap:wrap;gap:4px 12px}
+ul.tasks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.task{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:var(--r);background:var(--bg)}
+.task[data-k=T]{--c:var(--T)}.task[data-k=Q]{--c:var(--Q)}.task[data-k=R]{--c:var(--R)}.task[data-k=X]{--c:var(--X)}.task[data-k=S]{--c:var(--S)}
+.task label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:14px var(--sp);cursor:pointer;align-items:start}
+.task input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--c);border-radius:7px;background:var(--paper);display:grid;place-content:center;cursor:pointer;transition:background .15s}
+.task input[type=checkbox]::after{content:"";width:11px;height:6px;border:solid var(--bg);border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.task input[type=checkbox]:checked{background:var(--c)}.task input[type=checkbox]:checked::after{opacity:1}
+@media(hover:hover){.task label:hover{background:var(--soft);border-radius:0 var(--r) var(--r) 0}}
+@media(prefers-reduced-motion:reduce){.task input[type=checkbox]{transition:none}}
+.done-msg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 14px;align-items:center;margin-top:20px;padding:14px var(--sp);border-radius:var(--r);background:var(--mint);border:2px solid var(--Q)}
+.done-msg>.ic{width:28px;height:28px;color:var(--cross)}.done-msg b{display:block}.done-msg span{color:var(--mut);font-size:14px}
+@media(max-width:600px){.done-msg{grid-template-columns:auto minmax(0,1fr)}.done-msg button{grid-column:1/-1}}
+.task .tx{display:grid;gap:4px}
+.task .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:24px}
+.task b{font-weight:700;line-height:1.3}
+.task small{color:var(--mut);font-size:13px;line-height:1.45}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c)}.chip .ic{width:16px;height:16px;vertical-align:0}
+.min{font-size:14px;color:var(--mut);white-space:nowrap}
+.task.ok b{text-decoration:line-through;text-decoration-color:var(--mut)}.task.ok .tx{opacity:.7}
+.sc{display:flex;gap:8px;align-items:center;padding:0 var(--sp) 14px calc(var(--sp) + 36px);font-size:14px;color:var(--mut);flex-wrap:wrap}
+.sc input{width:72px;height:40px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:32px}
+.stat{display:grid;gap:4px;align-content:start;background:var(--mint);border-radius:var(--r);padding:16px 18px}.stat span{color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center}.stat span .ic{color:var(--brand)}.stat strong{font-family:var(--hf);font-size:clamp(24px,5vw,30px);line-height:1.1;white-space:nowrap}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.pri{background:var(--brand);border-color:var(--brand);color:var(--on)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--R);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.row.nav{display:grid;grid-template-columns:1fr 1fr}.row.nav .mid{grid-column:1/-1;order:-1}
+.day{border:1px solid var(--line);border-radius:var(--r);margin-top:10px;overflow:hidden}
+.day summary{display:block;list-style:none;cursor:pointer}.day summary::-webkit-details-marker{display:none}
+.day h3{padding:12px var(--sp);background:var(--soft);font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.day h3 span{font-family:var(--bf);font-weight:400;color:var(--mut);font-size:14px;white-space:nowrap}
+.day.today{border-color:var(--brand);border-width:2px}.day.today h3{background:var(--mint)}
+.day ul.tasks{margin:0;padding:10px}
+.item{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);margin-top:4px}.dot.meio{background:linear-gradient(90deg,var(--Q) 50%,transparent 50%);border-color:var(--Q)}.dot.ok{background:var(--Q);border-color:var(--Q)}
+.item small{display:block;color:var(--mut);font-size:13px;margin-top:4px}.item small i{font-style:normal;color:var(--Q)}
+.bar{display:grid;grid-template-columns:minmax(0,10em) 1fr 5.5em;gap:12px;align-items:center;padding:8px 0}
+.bar div{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--Q)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:14px}.legend b{color:var(--c)}
+.guide p,.guide li{max-width:68ch}.guide p+p{margin-top:10px}.guide ol,.guide ul{padding-left:22px;margin:0}.guide li+li{margin-top:8px}
+.note{background:var(--soft);border-radius:var(--r);padding:14px var(--sp);font-size:15px;margin-top:16px}
+label.f{display:grid;gap:6px;margin-top:20px;font-weight:700}
+label.f select,textarea{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label.f select{max-width:360px;min-height:46px}
+textarea{min-height:100px;resize:vertical}
+label.f+.date{margin-top:8px}
+.msg{color:var(--Q);font-weight:700;min-height:1.5em;margin-top:12px}
+h2 .ic{width:22px;height:22px;color:var(--brand);margin-right:8px;vertical-align:-4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px 24px;align-items:center;background:var(--mint);border-radius:20px;padding:22px 24px}
+.hero .meter{background:var(--paper)}.hero svg.ill{width:100%;height:auto}
+.task{box-shadow:0 1px 0 var(--line)}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 92px;padding:18px}.tm span{display:none}.tm{padding:0;width:40px}header small{font-size:12px}.row:not(.nav)>button{flex:1 1 auto}h2{margin-top:30px}}
+/* login */
+body:not(.in) header,body:not(.in) main{display:none}body.in #login{display:none}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--hdr)}
+.card{width:100%;max-width:400px;background:var(--bg);border-radius:20px;padding:28px 24px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.card .logo{margin-bottom:14px}.card h1{font-size:26px}.card p.date{margin-bottom:18px}
+.card button{width:100%;margin-top:10px}.card .gbtn{gap:10px;background:var(--paper)}
+.card .sep{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:18px 0 4px}.card .sep:before,.card .sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.card label.f input{font:inherit;font-weight:400;font-size:16px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.card label.f{margin-top:12px}.links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
+.links button{width:auto;min-height:40px;padding:0 4px;background:none;border:0;color:var(--brand);font-size:14px}
+.card .msg.err{color:var(--cross)}.cfg{font-size:14px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9;margin-top:6px}.who button{min-height:32px;padding:0 10px;font-size:13px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+</style><script>try{if(localStorage.getItem("trilha-tema")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="i-rev" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.5 12h6l1-2 2 4.5 2-7 1.5 4.5h4.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-kit" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v6M9 14h6"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1zM2 16l3-8 3 8c-.9.6-1.9 1-3 1s-2.1-.4-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="i-hosp" viewBox="0 0 24 24"><path d="M12 6v4M14 8h-4M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v17"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+</defs></svg>
+<section id="login"><div class="card"><span class="logo"><svg class="ic"><use href="#i-heart"/></svg></span>
+<h1>Trilha EBSERH</h1><p class="date">Enfermeiro(a) · entre para ver e salvar o seu progresso em qualquer aparelho.</p>
+<div id="lgForm"><button class="gbtn" id="lgGoogle" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com Google</button>
+<div class="sep">ou com e-mail</div>
+<form id="lgEmail"><label class="f">E-mail<input type="email" id="lgE" autocomplete="email" required></label>
+<label class="f">Senha<input type="password" id="lgS" autocomplete="current-password" minlength="6" required></label>
+<button class="pri" type="submit" id="lgBtn">Entrar</button></form>
+<div class="links"><button type="button" id="lgModo">Criar conta</button><button type="button" id="lgReset">Esqueci a senha</button></div></div>
+<p class="msg" id="lgMsg" role="status"></p></div></section>
+<header><div class="wrap"><div class="top"><div class="brand"><span class="logo"><svg class="ic"><use href="#i-heart"/></svg></span><div><b>Trilha EBSERH · Enfermeiro(a)</b><small>Edital nº 3/2024 (FGV) · Curso Estratégia, modo Resumo</small><span class="who"><span id="whoNome"></span><button type="button" id="sair">Sair</button></span></div></div><button class="tm" id="tema" aria-label="Alternar modo escuro"><svg class="ic"><use href="#i-moon"/></svg><span>Modo escuro</span></button></div>
+<nav id="nav"><a href="#hoje"><svg class="ic"><use href="#i-heart"/></svg>Meta atual</a><a href="#cronograma"><svg class="ic"><use href="#i-cal"/></svg>Todas as metas</a><a href="#edital"><svg class="ic"><use href="#i-clip"/></svg>Edital</a><a href="#desempenho"><svg class="ic"><use href="#i-pulse"/></svg>Desempenho</a><a href="#guia"><svg class="ic"><use href="#i-kit"/></svg>Como usar</a><a href="#ajustes"><svg class="ic"><use href="#i-set"/></svg>Ajustes</a></nav></div></header>
+<main class="wrap" id="app"><p>Carregando sua trilha…</p></main>
+<script>
+window.iniciarTrilha=function(conta){
+const E='E',B='B';
+const DN={CE:'Específicos',PP:'Políticas Públicas',PO:'Português',LE:'Legislação EBSERH'};
+const CN={CE:'Conhecimentos Específicos',PP:'Políticas Públicas de Saúde e Educação',PO:'Português',LE:'Legislação EBSERH'};
+// [id, trilha, disciplina, aula, minutos de leitura (Resumo, estimado), itens do edital, flags: n = sem questões/revisões, c = complemento fora do curso, k = aula do curso de Específicos]
+const RAW=[
+['rx',E,'CE','Raio X FGV (conheça a banca)',20,[],'n'],
+['e1',E,'CE','Legislação de Enfermagem I (Código de Ética)',70,['CE42']],
+['e2',E,'CE','Legislação de Enfermagem II (Lei 5.905/73)',40,['CE42']],
+['e3',E,'CE','Teorias de Enfermagem',60,['CE4']],
+['e4',E,'CE','SAE e Processo de Enfermagem',80,['CE4']],
+['e5',E,'CE','Anotações e Registros de Enfermagem',45,['CE13']],
+['e6',E,'CE','Procedimentos de Enfermagem I',110,['CE13']],
+['e7',E,'CE','Procedimentos de Enfermagem II',110,['CE13']],
+['e8',E,'CE','Farmacologia e Administração de Medicamentos',110,['CE13']],
+['e9',E,'CE','Feridas, queimaduras, curativos e coberturas',80,['CE13','CE15']],
+['e10',E,'CE','Prevenção e Controle de Infecção',90,['CE36','CE38','CE40','CE41']],
+['e11',E,'CE','Equipamento de Proteção Individual e Coletiva',40,['CE37','CE39','CE40']],
+['e12',E,'CE','RDC 15/2012 (Central de Material e Esterilização)',70,['CE35']],
+['e13',E,'CE','RDC 222/2018 (Resíduos e Biossegurança)',60,['CE33','CE36','CE37']],
+['c1',E,'CE','Hotelaria Hospitalar (Portaria-SEI 142/2019)',30,['CE33'],'c'],
+['e14',E,'CE','Doenças Transmissíveis',110,['CE2']],
+['e15',E,'CE','Epidemiologia',70,['CE2']],
+['e16',E,'CE','Transição demográfica, Plano DANT e DCNT',50,['CE2']],
+['e17',E,'CE','Imunização 2026',110,['CE2']],
+['e18',E,'CE','Rede de Frio 2026',45,['CE2']],
+['e19',E,'CE','HAS e DM',80,['CE15']],
+['e20',E,'CE','Exames Laboratoriais, Gasometria, ECG e Imagem',90,['CE21','CE31']],
+['e21',E,'CE','Urgência e Emergência',150,['CE21','CE22','CE24','CE25']],
+['e22',E,'CE','Portaria 1.600/2011 (Política de Atenção às Urgências)',45,['CE21']],
+['e23',E,'CE','Assistência de Enfermagem em UTI',120,['CE15','CE21','CE22']],
+['c3',E,'CE','Doação, captação e transplante de órgãos',30,['CE23'],'c'],
+['e24',E,'CE','Centro Cirúrgico',100,['CE12','CE14']],
+['e25',E,'CE','Oncologia',90,['CE11','CE12']],
+['e26',E,'CE','Saúde Mental',90,['CE5','CE8','CE9']],
+['e27',E,'CE','Rede de Atenção Psicossocial 2026',50,['CE6','CE7']],
+['e28',E,'CE','Vulneráveis sociais e usuários de álcool e drogas',50,['CE5','CE25']],
+['e29',E,'CE','Planejamento Reprodutivo',60,['CE16']],
+['e30',E,'CE','Políticas, Consulta Ginecológica e Violência contra a mulher',70,['CE16','CE19','CE25']],
+['e31',E,'CE','Pré-natal, parto e puerpério',140,['CE17']],
+['e32',E,'CE','Gestação de Alto Risco',80,['CE17']],
+['e33',E,'CE','CA de mama, útero e climatério',70,['CE19']],
+['e34',E,'CE','Saúde da Criança e RN (partes I e II)',150,['CE18','CE20']],
+['e35',E,'CE','Saúde do Adolescente',40,['CE20']],
+['e36',E,'CE','Política Nacional de Saúde do Idoso',50,['CE10']],
+['e37',E,'CE','Atenção Domiciliar',40,['CE3']],
+['e38',E,'CE','Gestão em Enfermagem',100,['CE26','CE27','CE28','CE29','CE30']],
+['e39',E,'CE','Legislação de Enfermagem III (Dimensionamento)',50,['CE27']],
+['c2',E,'CE','Pesquisa em saúde e enfermagem',40,['CE34'],'c'],
+['e40',E,'CE','Saúde do Trabalhador',70,['CE32']],
+['up',E,'CE','Atualizações 2026 (aula do curso)',40,[],'n'],
+['b1',B,'PP','História do SUS e Reforma Sanitária',50,['PP1','PP2','CE1'],'k'],
+['b2',B,'PO','Nivelamento',20,[]],
+['b3',B,'PP','CF/88: Seguridade e Saúde (arts. 194 a 200)',30,['PP4','CE1']],
+['b4',B,'LE','Lei 12.550/2011',30,['LE1']],
+['b5',B,'PP','Lei 8.080/90',70,['PP1','PP5','CE1'],'k'],
+['b6',B,'PO','Ortografia e Acentuação',35,['PO3','PO4']],
+['b7',B,'PP','Lei 8.142/90 e Resolução CNS 453/12',25,['PP3','PP5','PP14','CE1']],
+['b8',B,'PP','Decreto 7.508/11',40,['PP5','PP10','CE1'],'k'],
+['c4',B,'PP','LC 141/2012 (leitura da lei)',25,['PP6'],'c'],
+['b9',B,'LE','Estatuto Social da Ebserh',30,['LE4']],
+['b10',B,'PO','Classes de Palavras I',30,['PO5']],
+['b11',B,'PP','PNAB e Estratégia Saúde da Família',35,['PP9','CE1','CE3']],
+['b12',B,'PP','Promoção da Saúde, Modelos de Atenção e Determinantes',40,['PP7'],'k'],
+['b13',B,'PO','Classes de Palavras II (Conectivos)',30,['PO5']],
+['b14',B,'PP','Regulação e Redes de Atenção (Portaria 4.279/10)',30,['PP10']],
+['b15',B,'LE','Regimento Interno da Ebserh',35,['LE2']],
+['b16',B,'PO','Classes de Palavras III (Pronomes)',30,['PO5']],
+['b17',B,'PP','Sistemas de Informação em Saúde',25,['PP8']],
+['b18',B,'PP','Política Nacional de Vigilância em Saúde',25,['PP23','CE2']],
+['b19',B,'PO','Colocação Pronominal',20,['PO5']],
+['b20',B,'PP','PNHOSP (Atenção Hospitalar)',20,['PP21']],
+['b21',B,'LE','Código de Ética e Conduta da Ebserh',25,['LE3']],
+['b22',B,'PO','Classes de Palavras IV (Verbos)',35,['PO5']],
+['b23',B,'PP','Política Nacional de Humanização',25,['PP22']],
+['b24',B,'PP','RDC 63/2011',20,['PP11']],
+['b25',B,'PO','Correlação Verbal e Vozes Verbais',25,['PO5']],
+['b26',B,'PP','RDC 36/2013 e Segurança do Paciente',30,['PP12','PP25']],
+['b27',B,'LE','Regulamento de Pessoal da Ebserh',35,['LE5']],
+['b28',B,'PO','Sintaxe da Oração',35,['PO7']],
+['b29',B,'PP','NR 32',30,['PP13']],
+['b30',B,'PP','Resolução CNS 553/17 (direitos e deveres do usuário)',15,['PP15']],
+['b31',B,'PO','Sintaxe do Período',35,['PO7']],
+['b32',B,'PP','SUS: NOBs',20,['PP1']],
+['b33',B,'PP','NOB/RH-SUS (Resolução CNS 330/03)',15,['PP16']],
+['b34',B,'LE','Norma Operacional de Controle Disciplinar',25,['LE6']],
+['b35',B,'PO','Pontuação',30,['PO8']],
+['b36',B,'PP','Educação em Saúde (PNEPS)',20,['PP24']],
+['b37',B,'PO','Concordância',35,['PO9']],
+['c6',B,'PO','Regência nominal e verbal',30,['PO10'],'c'],
+['b38',B,'PP','Política de Saúde Integral da População Negra',15,['PP17']],
+['b39',B,'PP','Política de Saúde Integral LGBT',15,['PP18']],
+['b40',B,'PO','Crase',25,['PO6']],
+['b41',B,'PP','Política da Pessoa com Deficiência',15,['PP20']],
+['b42',B,'PP','Programa de Equidade de Gênero, Raça e Trabalhadoras do SUS',15,['PP19']],
+['c5',B,'PP','Bioética',20,['PP26'],'c'],
+['b43',B,'PO','Semântica Geral',25,['PO11']],
+['b44',B,'PO','Interpretação de Textos',40,['PO1']],
+['b45',B,'PO','Tipologia Textual',25,['PO2']]];
+const ED={
+CE:['Sistema Único de Saúde (SUS)','Vigilância epidemiológica e em saúde; imunizações','Modalidades assistenciais (hospital-dia, domiciliar, grupo, ESF)','Teorias e processo de enfermagem; taxonomias','Adulto com transtorno mental','Unidades de atenção à saúde mental','Serviços de saúde mental (ambulatório, CAPS, hospital)','Instrumentos de intervenção em saúde mental','Relacionamento, comunicação terapêutica, psicopatologia e psicofármacos','Gerontologia','Paciente oncológico','Quimioterapia, radioterapia e cirurgias','Procedimentos técnicos em enfermagem','Assistência perioperatória','Alterações das funções orgânicas','Saúde sexual e reprodutiva da mulher','Gestante, parturiente e puérpera','Recém-nascido','Climatério, menopausa e ginecopatias','Criança (crescimento, aleitamento, doenças prevalentes)','Urgência e emergência (SBV, PCR, trauma, paciente crítico)','Consciência no paciente em coma','Doação, captação e transplante de órgãos','Enfermagem em urgências','Violência, drogas, intoxicações e emergências ambientais','Gerenciamento de enfermagem','Gerenciamento de recursos humanos','Avaliação da qualidade','Custos, auditoria e acreditação','Processo de trabalho gerencial','Procedimentos e métodos diagnósticos','Agravos relacionados ao trabalho','Resíduos (RDC 222) e hotelaria hospitalar','Pesquisa em saúde e enfermagem','Central de material e esterilização','Biossegurança no processo de cuidar','Risco biológico e precauções básicas','Precaução-padrão e por transmissão','Definição, indicações de uso e recursos materiais','Proteção em risco de exposição','Controle de infecção hospitalar','Código de ética de enfermagem'],
+PP:['SUS: evolução, princípios, diretrizes, arcabouço legal','Políticas de saúde e Reforma Sanitária','Controle social','CF/88 arts. 194 a 200','Lei 8.080, Lei 8.142 e Decreto 7.508','LC 141/2012','Determinantes sociais da saúde','Sistemas de informação em saúde','ESF e PNAB','Redes de Atenção à Saúde','RDC 63/2011','RDC 36/2013','NR 32','Resolução CNS 453/2012','Resolução CNS 553/2017','NOB/RH-SUS (CNS 330/2003)','Saúde Integral da População Negra','Saúde Integral LGBT','Programa de Equidade de Gênero e Raça','Pessoa com Deficiência (PNAISPD)','PNHOSP','HumanizaSUS','PNVS','PNEPS','Segurança do Paciente','Bioética'],
+PO:['Compreensão e interpretação','Tipologia e gêneros textuais','Ortografia','Acentuação','Classes de palavras','Crase','Sintaxe da oração e do período','Pontuação','Concordância','Regência','Significação das palavras'],
+LE:['Lei 12.550/2011','Regimento Interno','Código de Ética e Conduta','Estatuto Social','Regulamento de Pessoal','Norma de Controle Disciplinar']};
+const KN={T:'Teoria',Q:'Questões do PDF',R:'Revisão',X:'Rodada 2',S:'Simulado'},KI={T:'book',Q:'clip',R:'rev',X:'steth',S:'timer'},DI={CE:'steth',PP:'hosp',PO:'book',LE:'scale'};
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const RD=[1,7,30],RL=['24h','7 dias','30 dias'];
+const MM=RAW.map(([id,tr,d,ti,est,ed,f=''])=>({id,tr,d,ti,est,ed,f}));
+const T={},QE=[],QB=[],XE=[],XB=[];
+for(const m of MM){const sm=Math.max(15,Math.round(m.est*1.5/5)*5),p=Math.ceil(sm/75),arr=m.tr===E?QE:QB;
+ for(let i=1;i<=p;i++){const t={id:m.id+'t'+i,k:'T',m,min:Math.max(15,Math.round(sm/p/5)*5),lab:m.ti+(p>1?` · parte ${i}/${p}`:'')};T[t.id]=t;arr.push(t.id)}
+ if(m.f.includes('n')){m.last=m.id+'t'+p;continue}
+ const q=m.tr===E?Math.min(45,Math.max(20,Math.round(m.est*.35/5)*5)):Math.min(30,Math.max(15,Math.round(m.est*.4/5)*5));
+ T[m.id+'q']={id:m.id+'q',k:'Q',m,min:q,lab:m.ti};arr.push(m.id+'q');m.last=m.id+'q';
+ RD.forEach((r,i)=>T[m.id+'r'+i]={id:m.id+'r'+i,k:'R',m,ri:i,min:m.tr===E&&i<2?15:10,lab:m.ti});
+ T[m.id+'x']={id:m.id+'x',k:'X',m,min:m.tr===E?40:25,lab:m.ti};(m.tr===E?XE:XB).push(m.id+'x')}
+const XE2=[];XE.forEach((x,i)=>{XE2.push(x);if((i+1)%6===0){const n=(i+1)/6,s={id:'s'+n,k:'S',min:90,lab:`Simulado ${n}: 40 questões FGV misturadas + correção`};T[s.id]=s;XE2.push(s.id)}});
+T.sf={id:'sf',k:'S',min:180,lab:'Simulado final: 60 questões no tempo de prova'};XE2.push('sf');
+
+const td=()=>new Date().toISOString().slice(0,10);
+
+/* estado */
+const KEY='trilha-ebserh-v1-'+conta.uid;
+let S={h:3,done:{},q:{},u:0};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.done)S=Object.assign(S,v)}catch(e){}
+let tmr=null;const ref=conta.salvar?1:null;
+function save(){S.u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(conta.salvar){clearTimeout(tmr);tmr=setTimeout(()=>{conta.salvar({s:JSON.stringify(S),u:S.u}).catch(()=>{})},1200)}}
+(async()=>{try{if(!conta.carregar)return;const x=await conta.carregar();
+ if(x&&x.s&&x.u>S.u){S=Object.assign(S,JSON.parse(x.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+ else if(S.u)save()}catch(e){}})();
+
+/* motor: divide toda a trilha em metas numeradas de ~S.h horas.
+   Revisões: 24h = meta seguinte; 7 dias = 6 metas depois; 30 dias = 26 metas depois (6 metas por semana). */
+const RM=[1,6,26];let PC=null;
+function plan(){if(PC&&PC.h===S.h)return PC;
+ const H=S.h*60,rev=[],metas=[];let fim1=0;
+ const q=[QE,QB,XE2,XB].map(a=>a.slice());
+ for(let n=0;n<900&&(q.some(a=>a.length)||rev.length);n++){
+  const L=[];let used=0;
+  const fin=t=>{L.push(t.id);used+=t.min;if(t.m&&t.id===t.m.last&&!t.m.f.includes('n'))RM.forEach((r,i)=>rev.push({id:t.m.id+'r'+i,due:n+r}))};
+  rev.sort((a,b)=>a.due-b.due);
+  while(rev.length&&rev[0].due<=n){const t=T[rev[0].id];if(used>0&&used+t.min>H*.4)break;rev.shift();fin(t)}
+  const p1=q[0].length||q[1].length,a=p1?q[0]:q[2],b=p1?q[1]:q[3];
+  const take=(arr,cap)=>{let u=0;while(arr.length&&cap-u>=15){const t=T[arr[0]];if(u+t.min>cap+10&&(u>0||cap<45))break;arr.shift();u+=t.min;fin(t)}};
+  const left=H-used;
+  if(left>=15){take(a,b.length?Math.round(left*.65):left);take(b,H-used);if(H-used>=25)take(a,H-used)}
+  if(!fim1&&!q[0].length&&!q[1].length)fim1=n+1;
+  if(L.length)metas.push(L)}
+ return PC={h:S.h,metas,fim1}}
+const atual=P=>{const i=P.metas.findIndex(L=>L.some(id=>!S.done[id]));return i<0?P.metas.length-1:i};
+
+/* render */
+const $=s=>document.querySelector(s);
+const src=m=>m.f.includes('c')?'Fora do curso: use a lei seca ou um resumo de apoio':m.f.includes('k')?'Curso de Conhecimentos Específicos':'Curso de '+CN[m.d];
+const SUB={T:m=>src(m)+' · leia o resumo, grife e anote o essencial',Q:()=>'Questões do fim da aula no PDF. Erros vão para o caderno de erros',X:()=>'Releia suas anotações e faça 15 a 20 questões FGV no site',S:()=>'Cronometre, corrija e anote os temas que errou'};
+const RS=['Releia grifos e anotações; refaça as questões que errou','Caderno de erros + releitura rápida do resumo','Revisão rápida do resumo + 10 questões no site'];
+function row(id,today){const t=T[id],ok=!!S.done[id],disc=t.m?DN[t.m.d]:'Todas';
+ const title=t.k==='R'?`Revisão ${RL[t.ri]}: ${t.lab}`:t.lab,sub=t.k==='R'?RS[t.ri]:SUB[t.k](t.m);
+ const sc=ok&&'QXS'.includes(t.k)?`<div class="sc">Acertos <input inputmode="numeric" data-a="${id}" value="${S.q[id]?.a??''}" aria-label="acertos"> de <input inputmode="numeric" data-t="${id}" value="${S.q[id]?.t??''}" aria-label="total de questões"></div>`:'';
+ return `<li class="task${ok?' ok':''}" data-k="${t.k}"><label><input type="checkbox" data-id="${id}"${ok?' checked':''}><span class="tx"><span class="hd"><span class="chip">${ic(KI[t.k])}${KN[t.k]} · ${disc}</span><span class="min">${t.min} min</span></span><b>${title}</b><small>${sub}</small></span></label>${sc}</li>`}
+const sum=a=>a.reduce((s,id)=>s+T[id].min,0);
+const hm=m=>m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+' min';
+const f1=MM.filter(m=>m.f!=='n');
+let VM=null;
+function vHoje(P){const N=P.metas.length,cur=atual(P);if(VM==null||VM>=N)VM=cur;const k=VM,L=P.metas[k];
+ const tot=sum(L),dn=sum(L.filter(id=>S.done[id])),feitas=P.metas.filter(L=>L.every(id=>S.done[id])).length;
+ const ok=f1.filter(m=>S.done[m.last]).length,qs=Object.values(S.q).reduce((a,v)=>[a[0]+(+v.a||0),a[1]+(+v.t||0)],[0,0]);
+ return `<section class="hero"><div><p class="date">${dn===tot?'Meta concluída':k===cur?'Sua meta atual':k<cur?'Meta anterior':'Próxima meta'} · ${k<P.fim1?'1ª rodada':'2ª rodada'}</p><h1>Meta ${k+1} <span style="color:var(--mut);font-size:.55em">de ${N}</span></h1>
+ <div class="meter"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><div class="mline"><span>${hm(dn)} de ${hm(tot)} concluídos</span><span>${L.filter(id=>S.done[id]).length}/${L.length} tarefas</span></div></div><svg class="ill" viewBox="0 0 180 156" aria-hidden="true"><ellipse cx="92" cy="146" rx="70" ry="7" fill="var(--line)"/><rect x="42" y="20" width="98" height="120" rx="12" fill="var(--brand2)"/><rect x="42" y="16" width="98" height="120" rx="12" fill="var(--brand)"/><rect x="51" y="30" width="80" height="98" rx="6" fill="var(--paper)"/><rect x="72" y="8" width="38" height="17" rx="6" fill="var(--brand2)"/><rect x="78" y="11" width="26" height="4" rx="2" fill="#fff" opacity=".35"/><g stroke="var(--Q)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m59 47 4 4 7-8M59 67l4 4 7-8"/></g><rect x="59" y="83" width="11" height="11" rx="3" fill="none" stroke="var(--line)" stroke-width="2.5"/><g fill="var(--line)"><rect x="77" y="45" width="44" height="6" rx="3"/><rect x="77" y="65" width="36" height="6" rx="3"/><rect x="77" y="85" width="40" height="6" rx="3"/></g><path d="M57 113h16l5-11 6 19 6-14 4 6h29" fill="none" stroke="var(--cross)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 30c-6 22-8 46 4 66 9 15 22 22 30 34" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="33" cy="27" r="4" fill="var(--ink)" opacity=".8"/><circle cx="70" cy="134" r="11" fill="var(--mut)"/><circle cx="70" cy="134" r="6" fill="var(--paper)"/><circle cx="148" cy="32" r="20" fill="var(--cross)"/><circle cx="148" cy="32" r="20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M148 42c-6-4.6-9.5-8-9.5-12a4.8 4.8 0 0 1 9.5-1.6 4.8 4.8 0 0 1 9.5 1.6c0 4-3.5 7.4-9.5 12z" fill="#fff"/></svg></section>
+ ${dn===tot?`<div class="done-msg" role="status">${ic('heart')}<div><b>Meta ${k+1} concluída!</b><span>${k<N-1?'Ótimo trabalho. Na próxima sessão de estudo, siga para a próxima meta.':'Você terminou a trilha inteira. Agora é revisar e fazer prova!'}</span></div>${k<N-1?`<button class="pri" data-m="1">Ir para a Meta ${k+2}</button>`:''}</div>`:''}
+ <ul class="tasks">${L.map(id=>row(id)).join('')}</ul>
+ <div class="row nav"><button data-m="-1"${k?'':' disabled'}>${k?'← Meta '+k:'← Anterior'}</button>${k!==cur?`<button data-m="0" class="mid pri">Voltar para a meta atual (${cur+1})</button>`:''}<button data-m="1"${k<N-1?'':' disabled'}>Meta ${k+2} →</button></div>
+ <div class="grid"><div class="stat"><span>${ic('target')}Metas concluídas</span><strong>${feitas} de ${N}</strong><span>1ª rodada vai até a meta ${P.fim1}</span></div>
+ <div class="stat"><span>${ic('clip')}Edital estudado (1ª rodada)</span><strong>${Math.round(ok/f1.length*100)}%</strong><span>${ok} de ${f1.length} aulas</span></div>
+ <div class="stat"><span>${ic('pulse')}Acerto nas questões</span><strong>${qs[1]?Math.round(qs[0]/qs[1]*100)+'%':'—'}</strong><span>${qs[1]} questões registradas</span></div></div>`}
+const OPEN=new Set();let OPI=false;
+function vCrono(P){const cur=atual(P);if(!OPI){OPEN.add(cur);OPI=true}
+ const card=(L,i)=>{const d=L.filter(id=>S.done[id]).length,st=d===L.length?' ✓':'';
+  return `<details class="day${i===cur?' today':''}" data-i="${i}"${OPEN.has(i)?' open':''}><summary><h3>Meta ${i+1}${st}<span>${hm(sum(L))} · ${d}/${L.length}</span></h3></summary><ul class="tasks">${L.map(id=>row(id)).join('')}</ul></details>`};
+ return `<h1>Todas as metas</h1><p class="date">Faça uma meta por dia de estudo (segunda a sábado; domingo é folga). Não estudou num dia? Sem problema: continue de onde parou. ${P.metas.length} metas no total, cerca de ${Math.ceil(P.metas.length/6)} semanas no ritmo de 6 por semana.</p>
+ <div class="legend">${Object.entries(KN).map(([k,v])=>`<span class="chip" style="--c:var(--${k})">${ic(KI[k])}${v}</span>`).join('')}</div>
+ <h2>1ª rodada: metas 1 a ${P.fim1}</h2>${P.metas.slice(0,P.fim1).map(card).join('')}
+ <h2>2ª rodada e simulados: metas ${P.fim1+1} a ${P.metas.length}</h2>${P.metas.slice(P.fim1).map((L,i)=>card(L,i+P.fim1)).join('')}`}
+function vEdital(){const cov=c=>MM.filter(m=>m.ed.includes(c));let out='';
+ for(const k of['CE','PP','PO','LE']){let n=0;const it=ED[k].map((x,i)=>{const ms=cov(k+(i+1)),dn=ms.filter(m=>S.done[m.last]).length,st=ms.length&&dn===ms.length?'ok':dn?'meio':'';if(st==='ok')n++;
+  return `<div class="item"><span class="dot ${st}"></span><div>${i+1}. ${x}<small>${ms.map(m=>(S.done[m.last]?'<i>✓</i> ':'')+m.ti+(m.f.includes('c')?' (fora do curso)':'')).join(' · ')}</small></div></div>`}).join('');
+  out+=`<h2>${ic(DI[k])}${CN[k]}: ${n}/${ED[k].length}</h2>${it}`}
+ return `<h1>Edital verticalizado</h1><p class="date">Cada item fica verde quando todas as aulas que o cobrem tiverem as questões feitas.</p>${out}`}
+function vDes(){const by={};for(const[id,v]of Object.entries(S.q)){const t=T[id];if(!t||!(+v.t))continue;const k=t.m?t.m.d:'SIM';(by[k]||=[0,0]);by[k][0]+=+v.a||0;by[k][1]+=+v.t}
+ const bars=Object.entries(by).map(([k,[a,t]])=>`<div class="bar"><span>${DN[k]||'Simulados'}</span><div><i style="width:${Math.round(a/t*100)}%"></i></div><span>${Math.round(a/t*100)}% · ${t}</span></div>`).join('');
+ const weak=Object.entries(S.q).filter(([id,v])=>T[id]?.m&&+v.t>=5&&v.a/v.t<.7).map(([id,v])=>[T[id],Math.round(v.a/v.t*100)]).sort((a,b)=>a[1]-b[1]);
+ return `<h1>Desempenho</h1><p class="date">Ao concluir uma meta de questões, preencha acertos e total. Meta para a FGV: 70% ou mais.</p>${bars||'<p class="note">Ainda não há questões registradas.</p>'}
+ <h2>Pontos de atenção (abaixo de 70%)</h2>${weak.length?'<ul>'+weak.map(([t,p])=>`<li>${t.lab} (${KN[t.k]}): ${p}%</li>`).join('')+'</ul>':'<p class="note">Nenhum por enquanto. Reforce estes temas nas revisões quando aparecerem aqui.</p>'}`}
+function vGuia(){return `<div class="guide"><h1>Como usar a trilha</h1>
+<p class="note">A prova (FGV) tem 60 questões: Português 10 (0,4 ponto cada), Legislação EBSERH 5 (1,0), Políticas Públicas de Saúde 15 (1,0) e Conhecimentos Específicos 30 (1,2). Específicos valem 36 dos 60 pontos, por isso ocupam cerca de 65% do tempo de teoria.</p>
+<h2>Rotina de cada dia</h2><ol><li>Cada dia de estudo é uma meta (Meta 1, Meta 2…), de segunda a sábado. Domingo é folga.</li><li>Abra a aba <b>Meta atual</b> e faça as tarefas na ordem: revisões primeiro, depois teoria e questões. Marque cada tarefa ao terminar e, nas questões, anote acertos e total.</li><li>Não estudou num dia? Sem problema: a meta espera por você. Terminou cedo? Pode adiantar a próxima.</li></ol>
+<h2>Teoria (curso Resumo)</h2><p>No Estratégia, abra a disciplina e selecione <b>Resumo</b> no topo do livro digital. Leia com atenção, grife pouco e anote em poucas linhas o que você precisaria lembrar na prova. Aulas longas vêm divididas em partes de até 75 minutos. O tempo de cada meta é uma estimativa (1,5× o tempo de leitura do Resumo); ajuste o tamanho da meta em Ajustes se estiver sobrando ou faltando tempo.</p>
+<h2>Questões</h2><p>Na 1ª rodada, use as questões do final de cada aula no PDF. Toda questão errada vira uma linha no seu <b>caderno de erros</b> (o tema e o porquê do erro). Na 2ª rodada, vá para o site de questões com filtro banca FGV, cargo Enfermeiro, e dê preferência a provas da EBSERH.</p>
+<h2>Revisões 24h, 7 dias e 30 dias</h2><p>Cada aula tem 3 revisões já encaixadas nas metas: na meta seguinte (24h), cerca de 6 metas depois (1 semana) e cerca de 26 metas depois (1 mês). Elas são curtas (10 a 15 min) e é isso que faz o conteúdo ficar na memória. Não pule.</p>
+<h2>Rodada 2 e simulados</h2><p>Terminada a 1ª rodada, a trilha passa a revisar todo o edital de novo, aula por aula, com questões no site, e insere um simulado a cada 6 aulas de Específicos. Use o <b>Caderno de Decorebas</b> do curso nas revisões de 30 dias e na reta final.</p>
+<h2>Aulas do curso que você pode pular</h2><p>No curso de Específicos, as aulas de CF/88, Lei 8.142, PNAB, PNH, Vigilância em Saúde e Educação em Saúde repetem o curso de Políticas Públicas, que já está na trilha. As aulas “Questões FGV” e “Aulas de Questões” ficam para a rodada 2. Já Lei 8.080, Decreto 7.508, História do SUS e Promoção da Saúde só existem no curso de Específicos e entram pela trilha de básicos.</p>
+<h2>Fora do curso</h2><p>O edital cobra temas sem aula própria no curso: hotelaria hospitalar, pesquisa em saúde, transplante de órgãos, LC 141/2012, bioética e regência. Eles aparecem como metas marcadas “fora do curso”: leia a lei seca ou um resumo de apoio.</p>
+<h2>Quando sair o novo edital</h2><p>Confira se mudou algum tema e me peça para atualizar a trilha. O progresso marcado continua valendo.</p></div>`}
+function vAj(){return `<h1>Ajustes</h1>
+<label class="f">Tamanho de cada meta (horas de estudo)<select id="hr">${[1.5,2,2.5,3,3.5,4,5,6].map(h=>`<option value="${h}"${h==S.h?' selected':''}>${String(h).replace('.',',')} h</option>`).join('')}</select></label>
+<p class="date" style="margin-top:8px">Mudar o tamanho renumera as metas, mas tudo o que já foi marcado continua concluído.</p>
+<h2>Cópia de segurança</h2><p class="date" style="font-size:16px">O progresso fica salvo ${ref?'na sua conta':'só neste navegador'}. Para garantir, copie o código de backup de vez em quando e guarde numa nota.</p>
+<div class="row"><button id="cp" class="pri">Copiar código de backup</button></div><label class="f">Restaurar de um código<textarea id="imp" placeholder="Cole aqui o código copiado"></textarea></label>
+<div class="row"><button id="rs">Restaurar</button><button id="zr">Zerar progresso</button></div><p class="msg" id="msg" role="status"></p>`}
+const V={hoje:vHoje,cronograma:vCrono,edital:vEdital,desempenho:vDes,guia:vGuia,ajustes:vAj};
+function render(){const tab=V[location.hash.slice(1)]?location.hash.slice(1):'hoje';
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+tab));
+ $('#app').innerHTML=V[tab](plan())}
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+document.addEventListener('change',e=>{const x=e.target;
+ if(x.dataset.id){if(x.checked)S.done[x.dataset.id]=td();else{delete S.done[x.dataset.id];delete S.q[x.dataset.id]}save();render()}
+ else if(x.id==='hr'){S.h=+x.value;VM=null;OPEN.clear();OPI=false;save();render()}});
+document.addEventListener('input',e=>{const x=e.target,id=x.dataset.a||x.dataset.t;if(!id)return;(S.q[id]||={a:'',t:''})[x.dataset.a?'a':'t']=x.value.replace(/\D/g,'');save()});
+let zr=0;
+const setTema=()=>{const d=document.documentElement.classList.contains('dark'),b=$('#tema');b.innerHTML=ic(d?'sun':'moon')+`<span>${d?'Modo claro':'Modo escuro'}</span>`};
+document.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x)return;
+ if(x.id==='tema'){const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('trilha-tema',d?'dark':'light')}catch(_){}setTema()}
+ else if(x.dataset.m!=null){VM=x.dataset.m==='0'?null:VM+ +x.dataset.m;render();scrollTo(0,0)}
+ else if(x.id==='cp'){try{await navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));msg('Código copiado. Guarde numa nota.')}catch(_){$('#imp').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));msg('Não deu para copiar automaticamente: o código está na caixa acima, copie à mão.')}}
+ else if(x.id==='rs'){try{const v=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(!v.done)throw 0;S=Object.assign({h:3,done:{},q:{}},v);VM=null;save();render();msg('Progresso restaurado.')}catch(_){msg('Código inválido.')}}
+ else if(x.id==='zr'){if(!zr){zr=1;x.textContent='Toque de novo para confirmar';setTimeout(()=>{zr=0;x.textContent='Zerar progresso'},4000)}else{S={h:S.h,done:{},q:{},u:0};VM=null;zr=0;save();render();msg('Progresso zerado.')}}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.day'))d.open?OPEN.add(+d.dataset.i):OPEN.delete(+d.dataset.i)},true);
+setTema();
+addEventListener('hashchange',()=>{VM=null;render();scrollTo(0,0)});
+render();
+};
+</script>
+<script type="module" src="auth.js"></script></body></html>
