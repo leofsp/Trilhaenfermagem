@@ -99,6 +99,48 @@ body:not(.in) header,body:not(.in) main{display:none}body.in #login{display:none
 .links button{width:auto;min-height:40px;padding:0 4px;background:none;border:0;color:var(--brand);font-size:14px}
 .card .msg.err{color:var(--cross)}.cfg{font-size:14px}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9;margin-top:6px}.who button{min-height:32px;padding:0 10px;font-size:13px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+
+/* ===== ajustes v2: menu, cores, hovers, guia ===== */
+:root{--T:#0b7285;--Q:#1a73c9;--R:#d9485f;--X:#2b8a6e;--S:#8a4fb8}
+html.dark{--T:#4cc3cf;--Q:#74b4f2;--R:#ff8597;--X:#5fd3ad;--S:#c79bf0}
+.task{border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));border-left:4px solid var(--c);box-shadow:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.task label{border-radius:0 var(--r) var(--r) 0;transition:background .15s}
+@media(hover:hover){.task label:hover{background:color-mix(in srgb,var(--c) 6%,var(--bg))}.task:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--c) 14%,transparent)}
+ button:not(:disabled):hover{filter:brightness(.96);border-color:var(--brand)}button.pri:not(:disabled):hover{filter:brightness(1.08)}
+ nav a:not([aria-current]):hover{opacity:1;background:rgba(255,255,255,.12)}
+ .day summary:hover h3{background:var(--mint)}.item:hover{background:var(--soft)}.tm:hover{background:rgba(255,255,255,.24)!important}}
+.task.ok{border-color:color-mix(in srgb,var(--c) 12%,var(--line))}
+.chip{padding:2px 8px 2px 6px;border-radius:99px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.legend .chip{font-size:13px}
+.task input[type=checkbox]{border-color:color-mix(in srgb,var(--c) 70%,var(--line))}
+button{transition:filter .15s,border-color .15s,background .15s}
+.item{border-radius:8px;padding-inline:6px;transition:background .15s}
+.day summary h3{transition:background .15s}
+nav a{transition:background .15s,opacity .15s}
+nav a .s{display:none}
+@media(prefers-reduced-motion:reduce){.task,.task label,button,nav a{transition:none}}
+/* guia */
+.gh{grid-template-columns:1fr}.gh p{max-width:70ch}
+.tb{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}.tb th,.tb td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.tb th{color:var(--mut);font-weight:700;font-size:14px}.tb td:nth-child(n+2),.tb th:nth-child(n+2){text-align:right;white-space:nowrap}
+.steps,.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.steps>div{background:var(--soft);border-radius:var(--r);padding:16px 18px;border:1px solid var(--line)}.steps b{font-family:var(--hf);font-size:16px}.steps p{margin-top:6px;font-size:15px}
+.ty{border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));border-top:4px solid var(--c);border-radius:var(--r);padding:14px 16px}.ty p{margin-top:8px;font-size:15px}
+.ol{padding-left:22px;margin:0;max-width:72ch}.ol li+li{margin-top:8px}
+.meter i{background:var(--brand)}
+nav a{font-size:15px;padding:0 12px}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.types{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+@media(max-width:600px){.tb{font-size:14px}.tb th,.tb td{padding:8px 6px}}
+/* menu: abas no topo (computador) e barra inferior (celular) */
+@media(max-width:700px){
+ header{padding-bottom:14px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;background:var(--hdr);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.18);overflow:visible}
+ nav a{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:12px;font-size:11px;line-height:1.1;text-align:center;opacity:.8}
+ nav a .ic{width:22px;height:22px}
+ nav a[aria-current]{background:rgba(255,255,255,.18);color:#fff;opacity:1}
+ nav a .l{display:none}nav a .s{display:block}
+ main.wrap{padding-bottom:110px}
+}
 </style><script>try{if(localStorage.getItem("trilha-tema")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
@@ -127,7 +169,7 @@ body:not(.in) header,body:not(.in) main{display:none}body.in #login{display:none
 <div class="links"><button type="button" id="lgModo">Criar conta</button><button type="button" id="lgReset">Esqueci a senha</button></div></div>
 <p class="msg" id="lgMsg" role="status"></p></div></section>
 <header><div class="wrap"><div class="top"><div class="brand"><span class="logo"><svg class="ic"><use href="#i-heart"/></svg></span><div><b>Trilha EBSERH · Enfermeiro(a)</b><small>Edital nº 3/2024 (FGV) · Curso Estratégia, modo Resumo</small><span class="who"><span id="whoNome"></span><button type="button" id="sair">Sair</button></span></div></div><button class="tm" id="tema" aria-label="Alternar modo escuro"><svg class="ic"><use href="#i-moon"/></svg><span>Modo escuro</span></button></div>
-<nav id="nav"><a href="#hoje"><svg class="ic"><use href="#i-heart"/></svg>Meta atual</a><a href="#cronograma"><svg class="ic"><use href="#i-cal"/></svg>Todas as metas</a><a href="#edital"><svg class="ic"><use href="#i-clip"/></svg>Edital</a><a href="#desempenho"><svg class="ic"><use href="#i-pulse"/></svg>Desempenho</a><a href="#guia"><svg class="ic"><use href="#i-kit"/></svg>Como usar</a><a href="#ajustes"><svg class="ic"><use href="#i-set"/></svg>Ajustes</a></nav></div></header>
+<nav id="nav" aria-label="Menu"><a href="#hoje"><svg class="ic"><use href="#i-heart"/></svg><span class="l">Meta atual</span><span class="s">Meta</span></a><a href="#cronograma"><svg class="ic"><use href="#i-cal"/></svg><span class="l">Todas as metas</span><span class="s">Metas</span></a><a href="#edital"><svg class="ic"><use href="#i-clip"/></svg><span class="l">Edital</span><span class="s">Edital</span></a><a href="#desempenho"><svg class="ic"><use href="#i-pulse"/></svg><span class="l">Desempenho</span><span class="s">Notas</span></a><a href="#guia"><svg class="ic"><use href="#i-kit"/></svg><span class="l">Como usar</span><span class="s">Guia</span></a><a href="#ajustes"><svg class="ic"><use href="#i-set"/></svg><span class="l">Ajustes</span><span class="s">Ajustes</span></a></nav></div></header>
 <main class="wrap" id="app"><p>Carregando sua trilha…</p></main>
 <script>
 window.iniciarTrilha=function(conta){
@@ -324,16 +366,39 @@ function vDes(){const by={};for(const[id,v]of Object.entries(S.q)){const t=T[id]
  const weak=Object.entries(S.q).filter(([id,v])=>T[id]?.m&&+v.t>=5&&v.a/v.t<.7).map(([id,v])=>[T[id],Math.round(v.a/v.t*100)]).sort((a,b)=>a[1]-b[1]);
  return `<h1>Desempenho</h1><p class="date">Ao concluir uma meta de questões, preencha acertos e total. Meta para a FGV: 70% ou mais.</p>${bars||'<p class="note">Ainda não há questões registradas.</p>'}
  <h2>Pontos de atenção (abaixo de 70%)</h2>${weak.length?'<ul>'+weak.map(([t,p])=>`<li>${t.lab} (${KN[t.k]}): ${p}%</li>`).join('')+'</ul>':'<p class="note">Nenhum por enquanto. Reforce estes temas nas revisões quando aparecerem aqui.</p>'}`}
-function vGuia(){return `<div class="guide"><h1>Como usar a trilha</h1>
-<p class="note">A prova (FGV) tem 60 questões: Português 10 (0,4 ponto cada), Legislação EBSERH 5 (1,0), Políticas Públicas de Saúde 15 (1,0) e Conhecimentos Específicos 30 (1,2). Específicos valem 36 dos 60 pontos, por isso ocupam cerca de 65% do tempo de teoria.</p>
-<h2>Rotina de cada dia</h2><ol><li>Cada dia de estudo é uma meta (Meta 1, Meta 2…), de segunda a sábado. Domingo é folga.</li><li>Abra a aba <b>Meta atual</b> e faça as tarefas na ordem: revisões primeiro, depois teoria e questões. Marque cada tarefa ao terminar e, nas questões, anote acertos e total.</li><li>Não estudou num dia? Sem problema: a meta espera por você. Terminou cedo? Pode adiantar a próxima.</li></ol>
-<h2>Teoria (curso Resumo)</h2><p>No Estratégia, abra a disciplina e selecione <b>Resumo</b> no topo do livro digital. Leia com atenção, grife pouco e anote em poucas linhas o que você precisaria lembrar na prova. Aulas longas vêm divididas em partes de até 75 minutos. O tempo de cada meta é uma estimativa (1,5× o tempo de leitura do Resumo); ajuste o tamanho da meta em Ajustes se estiver sobrando ou faltando tempo.</p>
-<h2>Questões</h2><p>Na 1ª rodada, use as questões do final de cada aula no PDF. Toda questão errada vira uma linha no seu <b>caderno de erros</b> (o tema e o porquê do erro). Na 2ª rodada, vá para o site de questões com filtro banca FGV, cargo Enfermeiro, e dê preferência a provas da EBSERH.</p>
-<h2>Revisões 24h, 7 dias e 30 dias</h2><p>Cada aula tem 3 revisões já encaixadas nas metas: na meta seguinte (24h), cerca de 6 metas depois (1 semana) e cerca de 26 metas depois (1 mês). Elas são curtas (10 a 15 min) e é isso que faz o conteúdo ficar na memória. Não pule.</p>
-<h2>Rodada 2 e simulados</h2><p>Terminada a 1ª rodada, a trilha passa a revisar todo o edital de novo, aula por aula, com questões no site, e insere um simulado a cada 6 aulas de Específicos. Use o <b>Caderno de Decorebas</b> do curso nas revisões de 30 dias e na reta final.</p>
-<h2>Aulas do curso que você pode pular</h2><p>No curso de Específicos, as aulas de CF/88, Lei 8.142, PNAB, PNH, Vigilância em Saúde e Educação em Saúde repetem o curso de Políticas Públicas, que já está na trilha. As aulas “Questões FGV” e “Aulas de Questões” ficam para a rodada 2. Já Lei 8.080, Decreto 7.508, História do SUS e Promoção da Saúde só existem no curso de Específicos e entram pela trilha de básicos.</p>
-<h2>Fora do curso</h2><p>O edital cobra temas sem aula própria no curso: hotelaria hospitalar, pesquisa em saúde, transplante de órgãos, LC 141/2012, bioética e regência. Eles aparecem como metas marcadas “fora do curso”: leia a lei seca ou um resumo de apoio.</p>
-<h2>Quando sair o novo edital</h2><p>Confira se mudou algum tema e me peça para atualizar a trilha. O progresso marcado continua valendo.</p></div>`}
+function vGuia(){const P=plan();return `<div class="guide"><h1>Como usar a trilha</h1>
+<p class="date">Tudo o que você precisa saber para sair do zero e chegar à prova da EBSERH com o edital inteiro estudado, revisado e treinado em questões.</p>
+<section class="hero gh"><div><h2 style="margin-top:0">${ic('target')}O objetivo</h2><p>Passar no concurso da <b>EBSERH para Enfermeiro(a)</b>, banca <b>FGV</b>. Para isso, a trilha garante três coisas: <b>estudar todo o edital</b> pelo curso Resumo do Estratégia, <b>não esquecer</b> o que estudou (revisões programadas) e <b>acertar questões no estilo da banca</b> (questões do PDF, depois site de questões e simulados).</p></div></section>
+<h2>${ic('clip')}Como é a prova</h2>
+<div class="scroll"><table class="tb"><thead><tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Pontos</th></tr></thead><tbody>
+<tr><td>Conhecimentos Específicos (Enfermagem)</td><td>30</td><td>1,2</td><td><b>36</b></td></tr>
+<tr><td>Políticas Públicas de Saúde (SUS)</td><td>15</td><td>1,0</td><td>15</td></tr>
+<tr><td>Legislação EBSERH</td><td>5</td><td>1,0</td><td>5</td></tr>
+<tr><td>Língua Portuguesa</td><td>10</td><td>0,4</td><td>4</td></tr></tbody></table></div>
+<p class="note">Específicos valem 36 dos 60 pontos. Por isso, cerca de 65% do tempo de teoria vai para eles. SUS vem em segundo: são 15 pontos e o conteúdo também cai dentro de Específicos. Português vale pouco, mas não pode ser abandonado.</p>
+<h2>${ic('cal')}Como a trilha funciona</h2>
+<div class="steps">
+<div><b>1. Metas, não datas</b><p>A trilha tem <b>${P.metas.length} metas</b> de cerca de ${String(S.h).replace('.',',')}h. Cada dia de estudo é uma meta (segunda a sábado; domingo é folga). Não estudou num dia? A meta espera. Sobrou tempo? Adiante a próxima.</p></div>
+<div><b>2. Duas filas em paralelo</b><p>Toda meta mistura <b>Específicos</b> com uma das <b>básicas</b> (SUS, Português ou Legislação). Assim nenhuma matéria fica esquecida por semanas.</p></div>
+<div><b>3. Duas rodadas</b><p><b>1ª rodada</b> (metas 1 a ${P.fim1}): teoria de todo o edital + questões do PDF. <b>2ª rodada</b> (metas ${P.fim1+1} a ${P.metas.length}): revisão de cada aula com questões FGV no site e simulados.</p></div>
+<div><b>4. Revisões automáticas</b><p>Cada aula concluída ganha 3 revisões curtas já encaixadas nas metas: <b>24h</b> (meta seguinte), <b>7 dias</b> (6 metas depois) e <b>30 dias</b> (26 metas depois).</p></div>
+</div>
+<h2>${ic('heart')}Passo a passo de um dia de estudo</h2>
+<ol class="ol"><li>Abra <b>Meta atual</b>. Ela já mostra a próxima meta com tarefas pendentes.</li><li>Faça primeiro as <b>revisões</b> (são rápidas e “aquecem” a cabeça).</li><li>Depois a <b>teoria</b>, na ordem em que aparece, seguida das <b>questões</b> daquela aula.</li><li>Marque cada tarefa ao terminar. Nas questões, preencha <b>acertos e total</b>: isso alimenta a aba Desempenho.</li><li>Ao terminar a meta, aparece “Meta concluída!”. Pronto por hoje.</li></ol>
+<h2>${ic('book')}O que fazer em cada tipo de tarefa</h2>
+<div class="types">
+<div class="ty" style="--c:var(--T)"><span class="chip">${ic('book')}Teoria</span><p>No Estratégia, abra a disciplina e ative <b>Resumo</b> no topo do livro digital. Leia com atenção, grife pouco e escreva em poucas linhas o que precisaria lembrar na prova (lei, prazo, número, conceito). Aulas longas vêm divididas em partes.</p></div>
+<div class="ty" style="--c:var(--Q)"><span class="chip">${ic('clip')}Questões do PDF</span><p>Resolva as questões do final da aula <b>sem consultar</b>. Depois corrija e leia os comentários. Toda questão errada vira uma linha no <b>caderno de erros</b>: o tema, a resposta certa e por que você errou.</p></div>
+<div class="ty" style="--c:var(--R)"><span class="chip">${ic('rev')}Revisão</span><p><b>24h:</b> releia grifos e anotações e refaça as que errou. <b>7 dias:</b> caderno de erros + releitura rápida. <b>30 dias:</b> resumo + 10 questões no site. Leva 10 a 15 minutos. Não pule: é o que fixa o conteúdo.</p></div>
+<div class="ty" style="--c:var(--X)"><span class="chip">${ic('steth')}Rodada 2</span><p>Releia suas anotações da aula e faça 15 a 20 questões no site, com filtro <b>banca FGV</b> e, de preferência, provas da <b>EBSERH</b>. Anote acertos e total.</p></div>
+<div class="ty" style="--c:var(--S)"><span class="chip">${ic('timer')}Simulado</span><p>Questões misturadas, com cronômetro, como na prova. Corrija tudo, registre a nota e leve os temas errados para o caderno de erros.</p></div>
+</div>
+<h2>${ic('pulse')}Acompanhando a evolução</h2>
+<ul class="ol"><li><b>Edital:</b> cada item do edital fica verde quando todas as aulas que o cobrem têm as questões feitas. É o mapa do que já foi estudado.</li><li><b>Desempenho:</b> mostra o % de acerto por disciplina e lista os temas abaixo de 70%. Esses temas merecem atenção extra nas revisões.</li><li>Meta para a FGV: <b>70% ou mais</b> de acerto nas questões.</li></ul>
+<h2>${ic('kit')}Dicas para quem está começando</h2>
+<ul class="ol"><li><b>Constância vale mais que maratona.</b> Uma meta por dia, todo dia, ganha de 8 horas num domingo.</li><li><b>Errar questão faz parte.</b> No começo, 50% a 60% de acerto é normal. O caderno de erros é o que faz o número subir.</li><li><b>Lei seca importa.</b> Para Lei 8.080, Lei 8.142, Decreto 7.508 e as normas da EBSERH, leia também o texto da lei: a FGV cobra detalhes.</li><li><b>Temas fora do curso</b> (hotelaria hospitalar, pesquisa em saúde, transplantes, LC 141, bioética e regência) aparecem como “fora do curso”: use a lei ou um resumo de apoio.</li><li><b>Aulas que pode pular no curso de Específicos:</b> CF/88, Lei 8.142, PNAB, PNH, Vigilância e Educação em Saúde (já estão no curso de Políticas Públicas). “Questões FGV” e “Aulas de Questões” ficam para a 2ª rodada; o “Caderno de Decorebas” é ótimo na reta final.</li><li><b>Saiu o edital novo?</b> Confira se mudou algum tema e atualize a trilha. O progresso marcado continua valendo.</li></ul>
+<h2>${ic('set')}Conta, backup e ajustes</h2>
+<ul class="ol"><li>Entrando com a conta, o progresso fica salvo e aparece em qualquer aparelho.</li><li>Em <b>Ajustes</b>, dá para mudar o tamanho da meta (de 1,5h a 6h). As metas são renumeradas, mas nada do que foi marcado se perde.</li><li>Use o <b>código de backup</b> de vez em quando: com ele você restaura tudo se algo der errado.</li></ul></div>`}
 function vAj(){return `<h1>Ajustes</h1>
 <label class="f">Tamanho de cada meta (horas de estudo)<select id="hr">${[1.5,2,2.5,3,3.5,4,5,6].map(h=>`<option value="${h}"${h==S.h?' selected':''}>${String(h).replace('.',',')} h</option>`).join('')}</select></label>
 <p class="date" style="margin-top:8px">Mudar o tamanho renumera as metas, mas tudo o que já foi marcado continua concluído.</p>
